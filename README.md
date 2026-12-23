@@ -1,7 +1,7 @@
 # Tally
 
 <p align="center">
-  <img src="public/tally-logo.png" alt="Tally" width="100%" />
+  <img src="public/tally-logo.png" alt="Tally" width="120" />
 </p>
 
 A fast, minimalist number-sequencing speed and focus game built with React and Vite. Click numbers in ascending or descending order as quickly as you can, track your splits, and beat your personal best.
