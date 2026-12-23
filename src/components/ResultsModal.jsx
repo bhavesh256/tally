@@ -19,7 +19,7 @@ export default function ResultsModal({ s, sum, gr, pbText, moving, onNext, onClo
           <div>
             <div className="big">{fmt(totalMs)}</div>
             <div className="sub">
-              Score {score} · {misses} miss{misses === 1 ? '' : 'es'}{moving ? ' · moving' : ''}
+              Score {score} · {misses} miss{misses === 1 ? '' : 'es'}{s.desc ? ' · descending' : ''}{moving ? ' · moving' : ''}
               {pbText && <span className="pb"> · {pbText}</span>}
             </div>
           </div>
@@ -48,7 +48,7 @@ export default function ResultsModal({ s, sum, gr, pbText, moving, onNext, onClo
           <div className="cell"><small>Misses</small><b>{misses}</b></div>
         </div>
 
-        <LineChart d={sum.d} best={sum.best} worst={sum.worst} mid={sum.mid} />
+        <LineChart d={sum.d} nums={splits.map((x) => x.n)} best={sum.best} worst={sum.worst} mid={sum.mid} />
 
         <div className="row">
           <button className="ghost" onClick={onClose}>Review board</button>

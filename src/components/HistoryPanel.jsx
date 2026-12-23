@@ -29,7 +29,7 @@ export default function HistoryPanel({ history, onClear }) {
           {history.map((h) => (
             <li key={h.id}>
               <div>
-                <div className="h1">{h.N} numbers · {fmt(h.totalMs)}{h.moving ? ' · moving' : ''}</div>
+                <div className="h1">{h.N} numbers · {fmt(h.totalMs)}{h.desc ? ' · desc' : ''}{h.moving ? ' · moving' : ''}</div>
                 <div className="h2">
                   {new Date(h.at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · score {h.score} · {h.misses} miss{h.misses === 1 ? '' : 'es'}
                 </div>

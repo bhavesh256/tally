@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { SIZE } from '../lib/layout'
 
-export default function Board({ boardRef, items, cur, status, settings, onHit, children }) {
+export default function Board({ boardRef, items, cur, desc, status, settings, onHit, children }) {
   const els = useRef({})
   const speed = useRef(1)
   speed.current = settings.speed
@@ -28,9 +28,11 @@ export default function Board({ boardRef, items, cur, status, settings, onHit, c
     return () => cancelAnimationFrame(raf)
   }, [status, settings.moving, items, boardRef])
 
+  const isFound = (n) => (desc ? n > cur : n < cur)
+
   const click = (n) => {
-    if (status !== 'running' || n < cur) return
-    if (n > cur) {
+    if (status !== 'running' || isFound(n)) return
+    if (n !== cur) {
       const el = els.current[n]
       el.classList.remove('wrong'); void el.offsetWidth; el.classList.add('wrong')
     }
@@ -42,7 +44,7 @@ export default function Board({ boardRef, items, cur, status, settings, onHit, c
     <div id="board" className={cls} ref={boardRef}>
       {items.map((it) => (
         <button key={it.n} ref={(el) => (els.current[it.n] = el)}
-          className={'n' + (it.n < cur ? ' found' : '')}
+          className={'n' + (isFound(it.n) ? ' found' : '')}
           style={{ left: it.x, top: it.y }} onClick={() => click(it.n)}>
           {it.n}
         </button>

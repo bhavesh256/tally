@@ -1,18 +1,53 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Tally: a minimalist number-hunt speed game." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@300;400;500;600&display=swap" />
-    <title>Tally</title>
-    <script>
-      try { var t = localStorage.getItem('tally-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t } catch (e) { document.documentElement.dataset.theme = 'light' }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tally — Number-Hunt Speed Game</title>
+  <meta name="description"
+    content="Tally: a minimalist number-sequencing speed and focus game. Click numbers in ascending or descending order, track splits, and beat your best time." />
+  <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#d9d6cf" media="(prefers-color-scheme: light)" />
+
+  <link rel="icon" type="image/png" href="/tally-logo.png" />
+  <link rel="shortcut icon" href="/tally-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/tally-logo.png" />
+
+  <meta name="theme-color" content="#0d0d0f" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tally — Number-Hunt Speed Game" />
+  <meta property="og:description"
+    content="A minimalist number-sequencing speed and focus game. Track splits, combos, and personal bests." />
+  <meta property="og:url" content="https://tally-bhavesh256.onrender.com/" />
+  <meta property="og:image" content="https://tally-bhavesh256.onrender.com/tally-logo.png" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Tally — Number-Hunt Speed Game" />
+  <meta name="twitter:description" content="A minimalist number-sequencing speed and focus game." />
+  <meta name="twitter:image" content="https://tally-bhavesh256.onrender.com/tally-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" />
+
+  <script>
+    try {
+      var t =
+        localStorage.getItem('tally-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

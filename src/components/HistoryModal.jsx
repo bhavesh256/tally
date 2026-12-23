@@ -41,7 +41,7 @@ export default function HistoryModal({ history, onClose, onClear }) {
                     <td>{new Date(game.at).toLocaleString([], {
                       year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
                     })}</td>
-                    <td>{game.N}</td>
+                    <td>{game.N} {game.desc ? '↓' : '↑'}</td>
                     <td>{fmt(game.totalMs)}</td>
                     <td>{game.score}</td>
                     <td>{game.misses}</td>
