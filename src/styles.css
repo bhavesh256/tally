@@ -961,8 +961,14 @@ td.d {
 
 .history-head {
   flex: none;
+  flex-wrap: nowrap;
+  align-items: flex-start;
   padding: 18px 24px;
   border-bottom: 1px solid var(--line);
+}
+
+.history-head .icon {
+  flex-shrink: 0;
 }
 
 .history-head h2 {
