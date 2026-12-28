@@ -22,7 +22,7 @@ export default function HistoryPanel({ history, onClear }) {
     <>
       <div>
         <div className="hsum">
-          <span>{history.length} games · best score <b>{bestScore}</b></span>
+          <span>{history.length} {history.length === 1 ? 'game' : 'games'} · best score <b>{bestScore}</b></span>
           <button className="ghost small" onClick={() => setShowFullHistory(true)}>Full screen</button>
         </div>
         <ul className="hist">

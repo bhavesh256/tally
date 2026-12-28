@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { fmt } from '../lib/stats'
 import { GRADE_COLOR } from '../lib/grade'
 
@@ -16,13 +17,13 @@ export default function HistoryModal({ history, onClose, onClear }) {
   const bestScore = history.length ? Math.max(...history.map((game) => game.score)) : 0
   const fastest = history.length ? Math.min(...history.map((game) => game.totalMs)) : 0
 
-  return (
+  return createPortal(
     <div id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title">
       <section className="history-dialog">
         <header className="history-head">
           <div>
             <h2 id="history-title">Game history</h2>
-            <p>{history.length ? `${history.length} games · best score ${bestScore} · fastest ${fmt(fastest)}` : 'No games yet'}</p>
+            <p>{history.length ? `${history.length} ${history.length === 1 ? 'game' : 'games'} · best score ${bestScore} · fastest ${fmt(fastest)}` : 'No games yet'}</p>
           </div>
           <button className="ghost icon" onClick={onClose} aria-label="Close history">×</button>
         </header>
@@ -63,6 +64,7 @@ export default function HistoryModal({ history, onClose, onClear }) {
           <button onClick={onClose}>Close</button>
         </footer>
       </section>
-    </div>
+    </div>,
+    document.body
   )
 }
